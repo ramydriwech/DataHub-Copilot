@@ -1,0 +1,233 @@
+[
+ {
+  "name": "strlen",
+  "module": "String",
+  "parameters": "string s",
+  "mandatory_params": 1,
+  "description": "Returns the number of characters of s."
+ },
+ {
+  "name": "strsub",
+  "module": "String",
+  "parameters": "string s, int start, [int length]",
+  "mandatory_params": 2,
+  "description": "Returns the part of s starting at index start (0-based), optionally limited to length characters."
+ },
+ {
+  "name": "strupper",
+  "module": "String",
+  "parameters": "string s",
+  "mandatory_params": 1,
+  "description": "Returns s converted to upper case."
+ },
+ {
+  "name": "strlower",
+  "module": "String",
+  "parameters": "string s",
+  "mandatory_params": 1,
+  "description": "Returns s converted to lower case."
+ },
+ {
+  "name": "strtrim",
+  "module": "String",
+  "parameters": "string s",
+  "mandatory_params": 1,
+  "description": "Removes leading and trailing blanks."
+ },
+ {
+  "name": "strsearch",
+  "module": "String",
+  "parameters": "string s, string pattern",
+  "mandatory_params": 2,
+  "description": "Returns the index of the first occurrence of pattern in s, or -1."
+ },
+ {
+  "name": "strreplace",
+  "module": "String",
+  "parameters": "string s, string old, string new",
+  "mandatory_params": 3,
+  "description": "Replaces every occurrence of old by new in s."
+ },
+ {
+  "name": "startswith",
+  "module": "String",
+  "parameters": "string s, string prefix",
+  "mandatory_params": 2,
+  "description": "Returns 1 when s starts with prefix, 0 otherwise."
+ },
+ {
+  "name": "date",
+  "module": "Date",
+  "parameters": "",
+  "mandatory_params": 0,
+  "description": "Returns the current date as yyyyMMdd."
+ },
+ {
+  "name": "now",
+  "module": "Date",
+  "parameters": "",
+  "mandatory_params": 0,
+  "description": "Returns the current time as HHmmss."
+ },
+ {
+  "name": "dateadd",
+  "module": "Date",
+  "parameters": "string date, int days",
+  "mandatory_params": 2,
+  "description": "Adds a number of calendar days to a yyyyMMdd date."
+ },
+ {
+  "name": "datediff",
+  "module": "Date",
+  "parameters": "string date1, string date2",
+  "mandatory_params": 2,
+  "description": "Returns the number of days between two dates."
+ },
+ {
+  "name": "isbusinessday",
+  "module": "Date",
+  "parameters": "string date, [string calendar]",
+  "mandatory_params": 1,
+  "description": "Returns 1 when the date is a business day of the calendar."
+ },
+ {
+  "name": "array",
+  "module": "Array",
+  "parameters": "[values...]",
+  "mandatory_params": -1,
+  "description": "Creates an array with the given values."
+ },
+ {
+  "name": "arraysize",
+  "module": "Array",
+  "parameters": "array a",
+  "mandatory_params": 1,
+  "description": "Returns the number of elements of a."
+ },
+ {
+  "name": "arrayadd",
+  "module": "Array",
+  "parameters": "array a, value v",
+  "mandatory_params": 2,
+  "description": "Appends v at the end of a."
+ },
+ {
+  "name": "arraycopy",
+  "module": "Array",
+  "parameters": "array a",
+  "mandatory_params": 1,
+  "description": "Returns a deep copy of a."
+ },
+ {
+  "name": "round",
+  "module": "Math",
+  "parameters": "double x, [int decimals]",
+  "mandatory_params": 1,
+  "description": "Rounds x to the given number of decimals."
+ },
+ {
+  "name": "abs",
+  "module": "Math",
+  "parameters": "double x",
+  "mandatory_params": 1,
+  "description": "Absolute value of x."
+ },
+ {
+  "name": "getObjects",
+  "module": "Objects",
+  "parameters": "string className, [string condition]",
+  "mandatory_params": 1,
+  "description": "Loads every object of className matching the optional SQL-like condition."
+ },
+ {
+  "name": "getObject",
+  "module": "Objects",
+  "parameters": "string className, string id",
+  "mandatory_params": 2,
+  "description": "Loads one object from its identifier; returns an empty value when not found."
+ },
+ {
+  "name": "newObject",
+  "module": "Objects",
+  "parameters": "string className",
+  "mandatory_params": 1,
+  "description": "Creates a new, unsaved object of className."
+ },
+ {
+  "name": "saveobjects",
+  "module": "Objects",
+  "parameters": "object o1, [object o2, ...]",
+  "mandatory_params": 1,
+  "description": "Saves one or several objects; data-quality checks are applied."
+ },
+ {
+  "name": "deleteobjects",
+  "module": "Objects",
+  "parameters": "object o1, [object o2, ...]",
+  "mandatory_params": 1,
+  "description": "Deletes one or several objects."
+ },
+ {
+  "name": "actualuserid",
+  "module": "System",
+  "parameters": "",
+  "mandatory_params": 0,
+  "description": "Returns the identifier of the user running the rule."
+ },
+ {
+  "name": "msgtrace",
+  "module": "Logging",
+  "parameters": "string message",
+  "mandatory_params": 1,
+  "description": "Writes message in the execution log of the rule."
+ },
+ {
+  "name": "msgerror",
+  "module": "Logging",
+  "parameters": "string message",
+  "mandatory_params": 1,
+  "description": "Writes an error in the execution log and flags the execution as failed."
+ },
+ {
+  "name": "userinfo",
+  "module": "Dialogs",
+  "parameters": "string message",
+  "mandatory_params": 1,
+  "description": "Displays an information popup to the current user."
+ },
+ {
+  "name": "useroptions",
+  "module": "Dialogs",
+  "parameters": "string question, string option1, [string option2, ...]",
+  "mandatory_params": 2,
+  "description": "Asks the user to choose an option; returns the 0-based index of the choice."
+ },
+ {
+  "name": "callservice",
+  "module": "System",
+  "parameters": "string serviceCode, [arguments...]",
+  "mandatory_params": 1,
+  "description": "Runs a server service synchronously and returns its status."
+ },
+ {
+  "name": "putInCache",
+  "module": "System",
+  "parameters": "object key, object value",
+  "mandatory_params": 2,
+  "description": "Stores a value in the server cache."
+ },
+ {
+  "name": "getFromCache",
+  "module": "System",
+  "parameters": "object key",
+  "mandatory_params": 1,
+  "description": "Reads a value from the server cache."
+ },
+ {
+  "name": "sendmail",
+  "module": "Mail",
+  "parameters": "string to, string subject, string body",
+  "mandatory_params": 3,
+  "description": "Sends an e-mail through the configured SMTP server."
+ }
+]

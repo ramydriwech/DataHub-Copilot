@@ -1,0 +1,92 @@
+[
+ {
+  "code": "DEMO_ALERT_DEFAULTS",
+  "name": "Alert defaults",
+  "description": "Initialises the creation fields of a new alert.",
+  "type": "Autonomous",
+  "trigger": "Object to be saved",
+  "scope": "DhAlert",
+  "script": "obj1.CREATED_DATE ?= date();\nobj1.CREATED_BY ?= actualuserid();\nobj1.ALERT_STATUS ?= \"OPEN\";"
+ },
+ {
+  "code": "DEMO_TRIM_SECURITY_CODE",
+  "name": "Normalise security codes",
+  "description": "Removes leading zeros from TICKER codes longer than 6 characters.",
+  "type": "Autonomous",
+  "trigger": "Object to be saved",
+  "scope": "DhSecurity",
+  "script": "s := obj1.SECURITY_CODE[CODE_TYPE=\"TICKER\"].CODE_VALUE;\nif (s != \"\") {\n  while (startswith(s, \"0\") and strlen(s) > 6) {\n    s := strsub(s, 1);\n  }\n  obj1.SECURITY_CODE[CODE_TYPE=\"TICKER\"].CODE_VALUE := s;\n}"
+ },
+ {
+  "code": "DEMO_SETTLEMENT_DATE",
+  "name": "Default settlement date",
+  "description": "Sets the settlement date to trade date + 2 business days when empty.",
+  "type": "Autonomous",
+  "trigger": "Field changed: TRADE_DATE",
+  "scope": "DhTrade",
+  "script": "if (obj1.SETTLEMENT_DATE = \"\") {\n  d := obj1.TRADE_DATE;\n  n := 0;\n  while (n < 2) {\n    d := dateadd(d, 1);\n    if (isbusinessday(d)) n := n + 1;\n  }\n  obj1.SETTLEMENT_DATE := d;\n}"
+ },
+ {
+  "code": "DEMO_CANCEL_TRADES",
+  "name": "Cancel selected trades",
+  "description": "User action cancelling the selected trades after confirmation.",
+  "type": "Multi Object",
+  "trigger": "Screen button (user action)",
+  "scope": "DhTrade",
+  "script": "n := arraysize(objects);\nif (n = 0) return;\nif (useroptions(\"Cancel \" + n + \" trades?\", \"Yes\", \"No\") = 1) return;\nforeach t in objects do {\n  t.cancel(\"Cancelled by \" + actualuserid());\n}\nuserinfo(n + \" trades cancelled\");"
+ },
+ {
+  "code": "DEMO_CHECK_PRICE",
+  "name": "Price sanity check",
+  "description": "Rejects negative prices and traces large daily moves.",
+  "type": "Autonomous",
+  "trigger": "Object to be saved",
+  "scope": "DhPrice",
+  "script": "if (obj1.PRICE_VALUE < 0) abort \"Negative price for \" + obj1.SECURITY_ID;\nsec := getObject(\"DhSecurity\", obj1.SECURITY_ID);\nlast := sec.getLastPrice(dateadd(obj1.PRICE_DATE, -1));\nif (last > 0 and abs(obj1.PRICE_VALUE / last - 1) > 0.2) {\n  msgtrace(\"Price move > 20% on \" + sec.SECURITY_NAME);\n}"
+ },
+ {
+  "code": "DEMO_NIGHTLY_VALUATION",
+  "name": "Nightly valuation",
+  "description": "Runs the valuation service on every active portfolio.",
+  "type": "Autonomous",
+  "trigger": "Internal process",
+  "scope": "",
+  "script": "status := callservice(\"dh_valuation\", \"PORTFOLIO_COND=STATUS='ACTIVE'\", \"VALUATION_DATE=\" + date());\nif (status != 0) msgerror(\"Valuation failed with status \" + status);\nelse msgtrace(\"Valuation done\");"
+ },
+ {
+  "code": "DEMO_CACHE_PORTFOLIOS",
+  "name": "Cache active portfolios",
+  "description": "Loads the active portfolios and puts their identifiers in the server cache.",
+  "type": "Autonomous",
+  "trigger": "Internal process",
+  "scope": "",
+  "script": "ids := array();\nforeach p in getObjects(\"DhPortfolio\", \"STATUS = 'ACTIVE'\") do {\n  arrayadd(ids, p.PORTFOLIO_ID);\n}\nputInCache(\"ACTIVE_PORTFOLIOS\", ids);\nmsgtrace(arraysize(ids) + \" portfolios cached\");"
+ },
+ {
+  "code": "DEMO_ROUND_FEES",
+  "name": "Round trade fees",
+  "description": "Rounds every fee amount of the trade to 2 decimals.",
+  "type": "Autonomous",
+  "trigger": "Object to be saved",
+  "scope": "DhTrade",
+  "script": "foreach obj1.TRADE_FEE do {\n  obj1.FEE_AMOUNT := round(obj1.FEE_AMOUNT, 2);\n}"
+ },
+ {
+  "code": "DEMO_DIVIDE_100",
+  "name": "Divide by 100",
+  "description": "Internal function returning its first argument divided by 100.",
+  "type": "Multi Object",
+  "trigger": "Internal process (call name DEMO_DIVIDE_100)",
+  "scope": "",
+  "script": "return arg1 / 100;"
+ },
+ {
+  "code": "DEMO_SAFE_SAVE",
+  "name": "Save with error handling",
+  "description": "Saves an object and turns data-quality errors into an alert.",
+  "type": "Autonomous",
+  "trigger": "Internal process",
+  "scope": "",
+  "script": "try {\n  saveobjects(arg1);\n}\nonerror {\n  if (error.isType(\"dqc\")) {\n    a := newObject(\"DhAlert\");\n    a.ALERT_TYPE := \"DQC\";\n    a.MESSAGE := \"Save rejected for \" + arg1.id();\n    saveobjects(a);\n  }\n  else abort error;\n}"
+ }
+]

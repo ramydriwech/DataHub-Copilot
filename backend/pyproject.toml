@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "datahub-copilot"
+version = "1.0.0"
+description = "DataHub Copilot - a RAG + LoRA fine-tuned copilot for the NeoXam DataHub business-rule language"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "Rami Driouech" },
+  { name = "Rima Chouchane" },
+]
+dependencies = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "pydantic>=2.7",
+  "pydantic-settings>=2.3",
+  "chromadb>=1.0",
+  "sentence-transformers>=3.0",
+]
+
+[project.optional-dependencies]
+# Needed only to run the fine-tuned model (GPU, e.g. on Kaggle).
+gpu = [
+  "transformers>=4.45",
+  "peft>=0.12",
+  "accelerate>=0.33",
+  "bitsandbytes>=0.43",
+]
+dev = ["pytest>=8", "httpx>=0.27", "ruff>=0.6"]
+
+[project.scripts]
+datahub-copilot = "datahub_copilot.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["datahub_copilot*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

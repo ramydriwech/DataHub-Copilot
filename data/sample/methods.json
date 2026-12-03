@@ -1,0 +1,79 @@
+[
+ {
+  "name": "id",
+  "class_name": "DhObject",
+  "parameters": "",
+  "mandatory_params": 0,
+  "description": "Returns the internal identifier of the object."
+ },
+ {
+  "name": "addComment",
+  "class_name": "DhObject",
+  "parameters": "string comment",
+  "mandatory_params": 1,
+  "description": "Adds a comment in the audit trail of the object."
+ },
+ {
+  "name": "duplicate",
+  "class_name": "DhObject",
+  "parameters": "",
+  "mandatory_params": 0,
+  "description": "Returns an unsaved copy of the object."
+ },
+ {
+  "name": "validate",
+  "class_name": "DhObject",
+  "parameters": "",
+  "mandatory_params": 0,
+  "description": "Runs the data-quality checks without saving; returns the list of errors."
+ },
+ {
+  "name": "computeAccruedInterest",
+  "class_name": "DhSecurity",
+  "parameters": "string date",
+  "mandatory_params": 1,
+  "description": "Computes the accrued interest of a bond at a date."
+ },
+ {
+  "name": "getCode",
+  "class_name": "DhSecurity",
+  "parameters": "string codeType",
+  "mandatory_params": 1,
+  "description": "Returns the code of the given type (ISIN, TICKER...)."
+ },
+ {
+  "name": "getLastPrice",
+  "class_name": "DhSecurity",
+  "parameters": "string date, [string priceType]",
+  "mandatory_params": 1,
+  "description": "Returns the last known price before or at the date."
+ },
+ {
+  "name": "computeNav",
+  "class_name": "DhPortfolio",
+  "parameters": "string date",
+  "mandatory_params": 1,
+  "description": "Computes the net asset value of the portfolio at a date."
+ },
+ {
+  "name": "getPositions",
+  "class_name": "DhPortfolio",
+  "parameters": "string date",
+  "mandatory_params": 1,
+  "description": "Returns the positions (security, quantity) at a date."
+ },
+ {
+  "name": "cancel",
+  "class_name": "DhTrade",
+  "parameters": "string reason",
+  "mandatory_params": 1,
+  "description": "Cancels the trade and records the reason."
+ },
+ {
+  "name": "close",
+  "class_name": "DhAlert",
+  "parameters": "[string comment]",
+  "mandatory_params": 0,
+  "description": "Closes the alert."
+ }
+]

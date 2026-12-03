@@ -1,0 +1,777 @@
+[
+ {
+  "name": "DhPortfolio",
+  "category": "Portfolio",
+  "tables": [
+   {
+    "name": "PORTFOLIO",
+    "primary_key": "PORTFOLIO_ID",
+    "min_records": 1,
+    "max_records": 1,
+    "is_primary": true
+   },
+   {
+    "name": "PORTFOLIO_MANAGER",
+    "primary_key": "MANAGER_ID",
+    "min_records": 0,
+    "max_records": 999,
+    "is_primary": false
+   }
+  ],
+  "fields": [
+   {
+    "name": "PORTFOLIO_ID",
+    "identifier": "",
+    "table": "PORTFOLIO",
+    "label": "Portfolio identifier",
+    "short_label": "Portfolio identifier",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": true,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "PORTFOLIO_NAME",
+    "identifier": "",
+    "table": "PORTFOLIO",
+    "label": "Portfolio name",
+    "short_label": "Portfolio name",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "BASE_CURRENCY",
+    "identifier": "",
+    "table": "PORTFOLIO",
+    "label": "Base currency",
+    "short_label": "Base currency",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": "CURRENCY"
+   },
+   {
+    "name": "INCEPTION_DATE",
+    "identifier": "",
+    "table": "PORTFOLIO",
+    "label": "Inception date",
+    "short_label": "Inception date",
+    "comment": "",
+    "type": "Date",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "STATUS",
+    "identifier": "",
+    "table": "PORTFOLIO",
+    "label": "Portfolio status",
+    "short_label": "Portfolio status",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": "PORTFOLIO_STATUS"
+   },
+   {
+    "name": "NAV",
+    "identifier": "",
+    "table": "PORTFOLIO",
+    "label": "Last net asset value",
+    "short_label": "Last net asset value",
+    "comment": "",
+    "type": "Numeric",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "MANAGER_ID",
+    "identifier": "",
+    "table": "PORTFOLIO_MANAGER",
+    "label": "Manager",
+    "short_label": "Manager",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "USER",
+    "reference_list": ""
+   },
+   {
+    "name": "MANAGER_ROLE",
+    "identifier": "",
+    "table": "PORTFOLIO_MANAGER",
+    "label": "Manager role",
+    "short_label": "Manager role",
+    "comment": "",
+    "type": "String",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   }
+  ]
+ },
+ {
+  "name": "DhSecurity",
+  "category": "Instrument",
+  "tables": [
+   {
+    "name": "SECURITY",
+    "primary_key": "SECURITY_ID",
+    "min_records": 1,
+    "max_records": 1,
+    "is_primary": true
+   },
+   {
+    "name": "SECURITY_CODE",
+    "primary_key": "CODE_TYPE",
+    "min_records": 0,
+    "max_records": 999,
+    "is_primary": false
+   },
+   {
+    "name": "SECURITY_RATING",
+    "primary_key": "AGENCY",
+    "min_records": 0,
+    "max_records": 999,
+    "is_primary": false
+   }
+  ],
+  "fields": [
+   {
+    "name": "SECURITY_ID",
+    "identifier": "",
+    "table": "SECURITY",
+    "label": "Security identifier",
+    "short_label": "Security identifier",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": true,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "SECURITY_NAME",
+    "identifier": "",
+    "table": "SECURITY",
+    "label": "Security name",
+    "short_label": "Security name",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "ASSET_TYPE",
+    "identifier": "",
+    "table": "SECURITY",
+    "label": "Asset type",
+    "short_label": "Asset type",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": "ASSET_TYPE"
+   },
+   {
+    "name": "ISSUE_CURRENCY",
+    "identifier": "",
+    "table": "SECURITY",
+    "label": "Issue currency",
+    "short_label": "Issue currency",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": "CURRENCY"
+   },
+   {
+    "name": "MATURITY_DATE",
+    "identifier": "",
+    "table": "SECURITY",
+    "label": "Maturity date",
+    "short_label": "Maturity date",
+    "comment": "",
+    "type": "Date",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "COUPON_RATE",
+    "identifier": "",
+    "table": "SECURITY",
+    "label": "Coupon rate (%)",
+    "short_label": "Coupon rate (%)",
+    "comment": "",
+    "type": "Numeric",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "ISSUER_ID",
+    "identifier": "",
+    "table": "SECURITY",
+    "label": "Issuer",
+    "short_label": "Issuer",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "COUNTERPARTY",
+    "reference_list": ""
+   },
+   {
+    "name": "CODE_TYPE",
+    "identifier": "",
+    "table": "SECURITY_CODE",
+    "label": "Code type (ISIN, TICKER, ...)",
+    "short_label": "Code type (ISIN, TICKER, ...)",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "CODE_VALUE",
+    "identifier": "",
+    "table": "SECURITY_CODE",
+    "label": "Code value",
+    "short_label": "Code value",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "AGENCY",
+    "identifier": "",
+    "table": "SECURITY_RATING",
+    "label": "Rating agency",
+    "short_label": "Rating agency",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "RATING",
+    "identifier": "",
+    "table": "SECURITY_RATING",
+    "label": "Rating",
+    "short_label": "Rating",
+    "comment": "",
+    "type": "String",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "RATING_DATE",
+    "identifier": "",
+    "table": "SECURITY_RATING",
+    "label": "Rating date",
+    "short_label": "Rating date",
+    "comment": "",
+    "type": "Date",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   }
+  ]
+ },
+ {
+  "name": "DhTrade",
+  "category": "Transaction",
+  "tables": [
+   {
+    "name": "TRADE",
+    "primary_key": "TRADE_ID",
+    "min_records": 1,
+    "max_records": 1,
+    "is_primary": true
+   },
+   {
+    "name": "TRADE_FEE",
+    "primary_key": "FEE_TYPE",
+    "min_records": 0,
+    "max_records": 999,
+    "is_primary": false
+   }
+  ],
+  "fields": [
+   {
+    "name": "TRADE_ID",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Trade identifier",
+    "short_label": "Trade identifier",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": true,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "PORTFOLIO_ID",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Portfolio",
+    "short_label": "Portfolio",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "PORTFOLIO",
+    "reference_list": ""
+   },
+   {
+    "name": "SECURITY_ID",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Security",
+    "short_label": "Security",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "SECURITY",
+    "reference_list": ""
+   },
+   {
+    "name": "TRADE_DATE",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Trade date",
+    "short_label": "Trade date",
+    "comment": "",
+    "type": "Date",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "SETTLEMENT_DATE",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Settlement date",
+    "short_label": "Settlement date",
+    "comment": "",
+    "type": "Date",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "SIDE",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Buy or sell",
+    "short_label": "Buy or sell",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": "TRADE_SIDE"
+   },
+   {
+    "name": "QUANTITY",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Quantity",
+    "short_label": "Quantity",
+    "comment": "",
+    "type": "Numeric",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "PRICE",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Unit price",
+    "short_label": "Unit price",
+    "comment": "",
+    "type": "Numeric",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "TRADE_STATUS",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Trade status",
+    "short_label": "Trade status",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": "TRADE_STATUS"
+   },
+   {
+    "name": "COUNTERPARTY_ID",
+    "identifier": "",
+    "table": "TRADE",
+    "label": "Counterparty",
+    "short_label": "Counterparty",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "COUNTERPARTY",
+    "reference_list": ""
+   },
+   {
+    "name": "FEE_TYPE",
+    "identifier": "",
+    "table": "TRADE_FEE",
+    "label": "Fee type",
+    "short_label": "Fee type",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "FEE_AMOUNT",
+    "identifier": "",
+    "table": "TRADE_FEE",
+    "label": "Fee amount",
+    "short_label": "Fee amount",
+    "comment": "",
+    "type": "Numeric",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   }
+  ]
+ },
+ {
+  "name": "DhCounterparty",
+  "category": "Third party",
+  "tables": [
+   {
+    "name": "COUNTERPARTY",
+    "primary_key": "COUNTERPARTY_ID",
+    "min_records": 1,
+    "max_records": 1,
+    "is_primary": true
+   },
+   {
+    "name": "COUNTERPARTY_CODE",
+    "primary_key": "CODE_TYPE",
+    "min_records": 0,
+    "max_records": 999,
+    "is_primary": false
+   }
+  ],
+  "fields": [
+   {
+    "name": "COUNTERPARTY_ID",
+    "identifier": "",
+    "table": "COUNTERPARTY",
+    "label": "Counterparty identifier",
+    "short_label": "Counterparty identifier",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": true,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "LEGAL_NAME",
+    "identifier": "",
+    "table": "COUNTERPARTY",
+    "label": "Legal name",
+    "short_label": "Legal name",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "COUNTRY",
+    "identifier": "",
+    "table": "COUNTERPARTY",
+    "label": "Country",
+    "short_label": "Country",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": "COUNTRY"
+   },
+   {
+    "name": "LEI",
+    "identifier": "",
+    "table": "COUNTERPARTY",
+    "label": "Legal entity identifier",
+    "short_label": "Legal entity identifier",
+    "comment": "",
+    "type": "String",
+    "mandatory": false,
+    "unique": true,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "CODE_TYPE",
+    "identifier": "",
+    "table": "COUNTERPARTY_CODE",
+    "label": "Code type",
+    "short_label": "Code type",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "CODE_VALUE",
+    "identifier": "",
+    "table": "COUNTERPARTY_CODE",
+    "label": "Code value",
+    "short_label": "Code value",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   }
+  ]
+ },
+ {
+  "name": "DhPrice",
+  "category": "Market data",
+  "tables": [
+   {
+    "name": "PRICE",
+    "primary_key": "PRICE_ID",
+    "min_records": 1,
+    "max_records": 1,
+    "is_primary": true
+   }
+  ],
+  "fields": [
+   {
+    "name": "PRICE_ID",
+    "identifier": "",
+    "table": "PRICE",
+    "label": "Price identifier",
+    "short_label": "Price identifier",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": true,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "SECURITY_ID",
+    "identifier": "",
+    "table": "PRICE",
+    "label": "Security",
+    "short_label": "Security",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "SECURITY",
+    "reference_list": ""
+   },
+   {
+    "name": "PRICE_DATE",
+    "identifier": "",
+    "table": "PRICE",
+    "label": "Price date",
+    "short_label": "Price date",
+    "comment": "",
+    "type": "Date",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "PRICE_TYPE",
+    "identifier": "",
+    "table": "PRICE",
+    "label": "Price type (CLOSE, BID, ASK)",
+    "short_label": "Price type (CLOSE, BID, ASK)",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": "PRICE_TYPE"
+   },
+   {
+    "name": "PRICE_VALUE",
+    "identifier": "",
+    "table": "PRICE",
+    "label": "Price value",
+    "short_label": "Price value",
+    "comment": "",
+    "type": "Numeric",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "SOURCE",
+    "identifier": "",
+    "table": "PRICE",
+    "label": "Data provider",
+    "short_label": "Data provider",
+    "comment": "",
+    "type": "String",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   }
+  ]
+ },
+ {
+  "name": "DhAlert",
+  "category": "Workflow",
+  "tables": [
+   {
+    "name": "ALERT",
+    "primary_key": "ALERT_ID",
+    "min_records": 1,
+    "max_records": 1,
+    "is_primary": true
+   }
+  ],
+  "fields": [
+   {
+    "name": "ALERT_ID",
+    "identifier": "",
+    "table": "ALERT",
+    "label": "Alert identifier",
+    "short_label": "Alert identifier",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": true,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "ALERT_TYPE",
+    "identifier": "",
+    "table": "ALERT",
+    "label": "Alert type",
+    "short_label": "Alert type",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "ALERT_STATUS",
+    "identifier": "",
+    "table": "ALERT",
+    "label": "Alert status (OPEN, CLOSED)",
+    "short_label": "Alert status (OPEN, CLOSED)",
+    "comment": "",
+    "type": "String",
+    "mandatory": true,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "MESSAGE",
+    "identifier": "",
+    "table": "ALERT",
+    "label": "Alert message",
+    "short_label": "Alert message",
+    "comment": "",
+    "type": "String",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "CREATED_DATE",
+    "identifier": "",
+    "table": "ALERT",
+    "label": "Creation date",
+    "short_label": "Creation date",
+    "comment": "",
+    "type": "Date",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "",
+    "reference_list": ""
+   },
+   {
+    "name": "CREATED_BY",
+    "identifier": "",
+    "table": "ALERT",
+    "label": "Created by",
+    "short_label": "Created by",
+    "comment": "",
+    "type": "Integer / Reference",
+    "mandatory": false,
+    "unique": false,
+    "reference_table": "USER",
+    "reference_list": ""
+   }
+  ]
+ }
+]

@@ -1,0 +1,53 @@
+# ---------------------------------------------------------------
+# Confidential material (NeoXam data, original notebooks, weights)
+# Never remove these lines.
+# ---------------------------------------------------------------
+private/
+Notebooks/
+Report/
+*.zip
+*.safetensors
+*.bin
+*.pt
+*.gguf
+
+# Vector indexes / caches
+.cache/
+chroma_db/
+**/.index/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+build/
+dist/
+
+# Node
+node_modules/
+frontend/dist/
+*.tsbuildinfo
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Environment / secrets
+.env
+.env.*
+!.env.example
+
+# Evaluation artefacts computed on private data
+evaluation/results/private/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+.claude/

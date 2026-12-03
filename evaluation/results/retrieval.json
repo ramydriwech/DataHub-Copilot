@@ -1,0 +1,107 @@
+{
+ "0.7": {
+  "tasks": 100,
+  "function_recall@docs": 0.4542,
+  "function_recall@context": 0.5957,
+  "avg_items_per_kind": {
+   "function": 5.3,
+   "language": 2.8,
+   "method": 3.6,
+   "rule": 2.6,
+   "schema": 6.5,
+   "service": 3.0
+  },
+  "avg_context_chars": 8931,
+  "avg_retrieval_ms": 53.6
+ },
+ "0.72": {
+  "tasks": 100,
+  "function_recall@docs": 0.4542,
+  "function_recall@context": 0.5957,
+  "avg_items_per_kind": {
+   "function": 5.3,
+   "language": 2.8,
+   "method": 3.6,
+   "rule": 2.6,
+   "schema": 6.5,
+   "service": 3.0
+  },
+  "avg_context_chars": 8931,
+  "avg_retrieval_ms": 34.2
+ },
+ "0.74": {
+  "tasks": 100,
+  "function_recall@docs": 0.4542,
+  "function_recall@context": 0.5957,
+  "avg_items_per_kind": {
+   "function": 5.3,
+   "language": 2.8,
+   "method": 3.6,
+   "rule": 2.6,
+   "schema": 6.5,
+   "service": 3.0
+  },
+  "avg_context_chars": 8931,
+  "avg_retrieval_ms": 33.6
+ },
+ "0.76": {
+  "tasks": 100,
+  "function_recall@docs": 0.4542,
+  "function_recall@context": 0.5957,
+  "avg_items_per_kind": {
+   "function": 5.3,
+   "language": 2.8,
+   "method": 3.6,
+   "rule": 2.6,
+   "schema": 6.5,
+   "service": 3.0
+  },
+  "avg_context_chars": 8931,
+  "avg_retrieval_ms": 33.2
+ },
+ "0.78": {
+  "tasks": 100,
+  "function_recall@docs": 0.4542,
+  "function_recall@context": 0.5957,
+  "avg_items_per_kind": {
+   "function": 5.3,
+   "language": 2.8,
+   "method": 3.6,
+   "rule": 2.6,
+   "schema": 6.5,
+   "service": 3.0
+  },
+  "avg_context_chars": 8931,
+  "avg_retrieval_ms": 34.3
+ },
+ "0.8": {
+  "tasks": 100,
+  "function_recall@docs": 0.465,
+  "function_recall@context": 0.6021,
+  "avg_items_per_kind": {
+   "function": 5.4,
+   "language": 2.7,
+   "method": 3.6,
+   "rule": 2.6,
+   "schema": 6.6,
+   "service": 3.0
+  },
+  "avg_context_chars": 8928,
+  "avg_retrieval_ms": 33.6
+ },
+ "0.82": {
+  "tasks": 100,
+  "function_recall@docs": 0.4962,
+  "function_recall@context": 0.5982,
+  "avg_items_per_kind": {
+   "function": 6.6,
+   "language": 1.8,
+   "method": 3.6,
+   "rule": 2.7,
+   "schema": 7.7,
+   "service": 3.0
+  },
+  "avg_context_chars": 8792,
+  "avg_retrieval_ms": 33.5
+ }
+}

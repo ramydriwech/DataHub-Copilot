@@ -1,0 +1,50 @@
+[
+ {
+  "section": "Variables and values",
+  "content": "Variables need no declaration and can hold strings, numbers or object references; dates are strings (yyyyMMdd). Assign with := or with ?= which only assigns when the variable is empty. Variable names are case sensitive, function names are not."
+ },
+ {
+  "section": "Base types",
+  "content": "Strings are written \"...\" or '...'. Numbers are written 12 or 12.5. The values 0 and \"\" are false in conditions."
+ },
+ {
+  "section": "Objects",
+  "content": "Access a field with var.FIELD and assign it the same way. Tables with several rows keep a cursor per object; obj.TABLE[FIELD=\"value\" and OTHER=1].FIELD selects a row by condition."
+ },
+ {
+  "section": "Arrays",
+  "content": "Create arrays with array(); indexes start at 0; read and write elements with a[i]; arraysize(a) gives the length; arraycopy(a) makes a deep copy."
+ },
+ {
+  "section": "Function calls",
+  "content": "Functions are called as name(arg1, arg2). Object methods are called as obj.method(arg1)."
+ },
+ {
+  "section": "Reserved keywords",
+  "content": "if, else, while, for, to, downto, do, foreach, in, return, skip, abort, try, onerror."
+ },
+ {
+  "section": "Expressions",
+  "content": "Operators: + - * / = != < <= > >= with usual priorities; + also concatenates strings; and / or combine booleans."
+ },
+ {
+  "section": "Conditional execution",
+  "content": "if (condition) statement; else statement; - statements can be grouped in { }. Every instruction ends with ;."
+ },
+ {
+  "section": "Loops",
+  "content": "for (i := 0; i < n; i := i + 1) ...; for i := 1 to 10 do ...; foreach o in list do ...; while (cond) ...; do ... while (cond);"
+ },
+ {
+  "section": "End of execution",
+  "content": "return; or return value; ends the script. skip \"message\"; ignores the current object. abort \"message\"; stops the execution with an error."
+ },
+ {
+  "section": "Error handling",
+  "content": "try { ... } onerror { ... } - inside onerror the variable error is available; error.isType(\"dqc\") tests the error type (dqc, integrity, abort, script, internal, server)."
+ },
+ {
+  "section": "Execution context",
+  "content": "Available variables depend on the trigger: obj1 for single-object triggers, objects for multi-object actions, newvalue on field changes, arg1..argN and argcount for internal-process rules."
+ }
+]

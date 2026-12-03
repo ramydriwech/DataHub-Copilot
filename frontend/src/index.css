@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "@fontsource-variable/inter";
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Design tokens (NeoXam-inspired palette: deep black, mint accent) - dark values below. */
+@theme {
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", Consolas, monospace;
+
+  --color-canvas: #ffffff;
+  --color-panel: #f3f6f5;
+  --color-card: #ffffff;
+  --color-line: #e1e8e6;
+  --color-ink: #0a100f;
+  --color-muted: #5a6866;
+  --color-accent: #0a8f77; /* text, icons and toggles */
+  --color-accent-soft: #d8f6ef;
+  --color-brand: #22e6c2; /* filled buttons, same in both themes */
+  --color-on-brand: #03120f;
+  --color-code: #f3f6f5;
+}
+
+.dark {
+  --color-canvas: #030605;
+  --color-panel: #070c0b;
+  --color-card: #0b1311;
+  --color-line: #18231f;
+  --color-ink: #f1f6f4;
+  --color-muted: #8d9b97;
+  --color-accent: #22e6c2;
+  --color-accent-soft: #0a2f28;
+  --color-code: #050a09;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-canvas text-ink font-sans antialiased;
+}
+/* Dark theme: soft mint light beams in the background, as on neoxam.com. */
+.dark body {
+  background:
+    radial-gradient(48rem 26rem at 58% -6%, rgb(34 230 194 / 0.11), transparent 70%),
+    linear-gradient(118deg, transparent 38%, rgb(34 230 194 / 0.045) 46%, transparent 54%),
+    linear-gradient(118deg, transparent 52%, rgb(34 230 194 / 0.03) 58%, transparent 64%),
+    var(--color-canvas);
+  background-attachment: fixed;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-accent) 30%, transparent);
+}
+
+.scrollbar-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line) transparent;
+}
+
+/* Blinking caret shown while an answer streams. */
+.streaming-caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: text-bottom;
+  border-radius: 2px;
+  background: var(--color-accent);
+  animation: caret 1s steps(1) infinite;
+}
+@keyframes caret {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Markdown answers */
+.answer {
+  @apply prose prose-neutral max-w-none dark:prose-invert;
+  --tw-prose-body: var(--color-ink);
+  --tw-prose-headings: var(--color-ink);
+  --tw-prose-bold: var(--color-ink);
+  --tw-prose-links: var(--color-accent);
+  --tw-prose-code: var(--color-ink);
+  --tw-prose-invert-body: var(--color-ink);
+  --tw-prose-invert-headings: var(--color-ink);
+  --tw-prose-invert-bold: var(--color-ink);
+  --tw-prose-invert-code: var(--color-ink);
+  --tw-prose-invert-links: var(--color-accent);
+  font-size: 0.97rem;
+  line-height: 1.7;
+}
+.answer :where(code):not(:where(pre code)) {
+  @apply rounded-md bg-code px-1.5 py-0.5 font-mono text-[0.85em] font-medium;
+}
+.answer :where(code):not(:where(pre code))::before,
+.answer :where(code):not(:where(pre code))::after {
+  content: none;
+}
+.answer pre {
+  @apply m-0 bg-transparent; /* keep the code block's own padding (px-4 py-3) */
+}
+.answer blockquote {
+  @apply border-l-accent not-italic;
+}
+
+/* Syntax highlighting (highlight.js classes) */
+.hljs-keyword, .hljs-operator { color: #08806b; font-weight: 600; }
+.hljs-built_in, .hljs-variable { color: #6d28d9; }
+.hljs-title.function_ { color: #0f6cbd; }
+.hljs-string { color: #b45309; }
+.hljs-number, .hljs-literal { color: #be185d; }
+.hljs-comment { color: #87938f; font-style: italic; }
+.hljs-attr { color: #0e7490; }
+.dark .hljs-keyword, .dark .hljs-operator { color: #22e6c2; }
+.dark .hljs-built_in, .dark .hljs-variable { color: #b9a2ff; }
+.dark .hljs-title.function_ { color: #7cc4ff; }
+.dark .hljs-string { color: #f5c07a; }
+.dark .hljs-number, .dark .hljs-literal { color: #ff9cc6; }
+.dark .hljs-comment { color: #6b7b77; }
+.dark .hljs-attr { color: #67e8f9; }

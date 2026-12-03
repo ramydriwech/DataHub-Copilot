@@ -1,0 +1,5 @@
+# Normalise line endings in the repository (files edited on Windows get LF on commit).
+* text=auto eol=lf
+*.png binary
+*.gif binary
+*.ico binary

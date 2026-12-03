@@ -1,0 +1,30 @@
+[
+ {
+  "code": "dh_valuation",
+  "name": "ValuationService",
+  "category": "FINANCE",
+  "description": "Values the positions of one or several portfolios at a date and stores the results.",
+  "arguments": "PORTFOLIO_COND (mandatory): portfolio condition\nVALUATION_DATE: yyyyMMdd, default today\nCURRENCY: reporting currency"
+ },
+ {
+  "code": "dh_price_import",
+  "name": "PriceImportService",
+  "category": "STAGING",
+  "description": "Imports end-of-day prices from a CSV file dropped in the import folder.",
+  "arguments": "FILE (mandatory): file name\nSOURCE: provider name"
+ },
+ {
+  "code": "dh_export_csv",
+  "name": "CsvExportService",
+  "category": "STAGING",
+  "description": "Exports the objects of a class matching a condition to a CSV file.",
+  "arguments": "CLASS (mandatory)\nCONDITION\nFIELDS: comma-separated list\nFILE (mandatory)"
+ },
+ {
+  "code": "dh_mail_report",
+  "name": "MailReportService",
+  "category": "SYSTEM",
+  "description": "Sends the execution report of a job to a list of recipients.",
+  "arguments": "JOB_ID (mandatory)\nRECIPIENTS (mandatory)"
+ }
+]
